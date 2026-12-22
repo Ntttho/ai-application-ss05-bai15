@@ -1,0 +1,431 @@
+:root {
+  --primary: #b3121b;
+  --primary-hover: #910e15;
+  --border: #e2e4e9;
+  --text: #1f2328;
+  --muted: #59636e;
+  --bg: #f6f8fa;
+  --success: #166534;
+  --success-bg: #dcfce7;
+  --retired-bg: #f3f4f6;
+  --warn-bg: #fff5f5;
+  --warn-border: #f5c2c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.nav-btn {
+  background: #ffffff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.nav-btn.active,
+.btn-primary,
+form button {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.nav-btn.active:hover,
+.btn-primary:hover,
+form button:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary,
+form .btn-secondary {
+  background: #ffffff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover,
+form .btn-secondary:hover {
+  background: #f0f2f5;
+  border-color: var(--border);
+}
+
+form {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #ffffff;
+}
+
+.form-feedback {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.booking-card-cancelled {
+  background: #fafafa;
+  border-style: dashed;
+}
+
+.booking-card-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.booking-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.booking-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.booking-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.booking-room,
+.booking-time,
+.booking-owner,
+.booking-cancelled-time {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.booking-room {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-cancelled-time {
+  color: var(--primary);
+  font-size: 0.88rem;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.booking-edit-form {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.booking-edit-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.booking-edit-fields label {
+  flex: 1 1 140px;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.booking-edit-error {
+  color: var(--primary);
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}
+
+.booking-edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.empty-state {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.empty-state p:last-child {
+  margin-bottom: 0;
+}
+
+.error-text {
+  color: var(--primary);
+  margin: 0 0 12px;
+}
+
+.success-text {
+  color: var(--success);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.status-text {
+  color: var(--muted);
+}
+
+.rooms-subtitle {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.rooms-section-retired {
+  margin-top: 28px;
+}
+
+.rooms-section-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.room-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.room-card:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.room-card-retired {
+  background: var(--retired-bg);
+  border-style: dashed;
+  opacity: 0.88;
+}
+
+.room-card-retired:hover {
+  box-shadow: none;
+}
+
+.room-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.room-name {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.room-card-header .room-name {
+  margin-bottom: 0;
+}
+
+.room-capacity,
+.room-bookings-meta,
+.room-retired-time {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.room-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.room-book-btn {
+  width: 100%;
+}
+
+.room-retire-confirm {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.room-retire-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.room-retire-warning {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.room-retire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.badge-active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-cancelled {
+  background: #fee2e2;
+  color: var(--primary);
+}
+
+.badge-retired {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.history-controls {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-filter {
+  flex: 1 1 240px;
+  margin-bottom: 0;
+}
+
+.history-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
